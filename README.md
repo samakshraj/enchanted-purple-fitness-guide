@@ -1,14 +1,18 @@
-# Welcome to your Lovable project
+# Enchanted Purple Fitness Guide
+
+create a similar project  web for this fitness website but first create only a structure ,then i will tel you what to add ,keep usage minimized so excess tokens are not used ,keep the theme medium-light-and dark purple creating a magical effect
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://enchanted-purple-fitness-guide.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/6497c8e4-a1ab-469b-80f2-be2775e92d46).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +24,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
