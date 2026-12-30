@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
+import { WORKOUT_DAYS } from "@/lib/workouts";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -24,16 +26,15 @@ function Index() {
   return (
     <main className="fitness-site">
       <header className="site-header">
-        <a className="wordmark" href="#home" aria-label="WORKOUT-GUIDE home">
+        <Link className="wordmark" to="/" aria-label="WORKOUT-GUIDE home">
           WORKOUT-GUIDE
-        </a>
+        </Link>
         <nav className="site-nav" aria-label="Main navigation">
-          <a href="#training">Training</a>
-          <a href="#progress">Progress</a>
-          <a href="#community">Community</a>
+          <a href="#training">Your week</a>
+          <a href="#home">Start here</a>
         </nav>
         <a className="header-link" href="#training">
-          Explore <span aria-hidden="true">↗</span>
+          View workouts <span aria-hidden="true">↗</span>
         </a>
       </header>
 
@@ -46,10 +47,10 @@ function Index() {
             Feel the <em>magic.</em>
           </h1>
           <p className="hero-description">
-            Your fitness journey starts with a single moment. Make it yours.
+            Six focused days. Your own pace. Make every session yours.
           </p>
           <a className="primary-link" href="#training">
-            Start exploring <span aria-hidden="true">→</span>
+            Choose your day <span aria-hidden="true">→</span>
           </a>
         </div>
         <div className="hero-orb" aria-hidden="true">
@@ -66,40 +67,33 @@ function Index() {
       <section className="journey-section" id="training" aria-labelledby="journey-title">
         <div className="section-heading">
           <div>
-            <p className="eyebrow section-eyebrow">Your space to grow</p>
-            <h2 id="journey-title">The journey is yours.</h2>
+            <p className="eyebrow section-eyebrow">Your six-day split</p>
+            <h2 id="journey-title">Choose your workout.</h2>
           </div>
-          <p className="section-note">A fresh start, with room for everything ahead.</p>
+          <p className="section-note">Tap a day to add and save your exercises.</p>
         </div>
 
-        <div className="journey-grid">
-          <article className="journey-card" id="training-card">
-            <span className="card-index">01</span>
-            <div className="card-symbol" aria-hidden="true">✳</div>
-            <h3>Training</h3>
-            <p>Your next step begins here.</p>
-            <span className="card-arrow" aria-hidden="true">↗</span>
-          </article>
-          <article className="journey-card journey-card-deep" id="progress">
-            <span className="card-index">02</span>
-            <div className="card-symbol" aria-hidden="true">◌</div>
-            <h3>Progress</h3>
-            <p>Every little win adds up.</p>
-            <span className="card-arrow" aria-hidden="true">↗</span>
-          </article>
-          <article className="journey-card journey-card-mid" id="community">
-            <span className="card-index">03</span>
-            <div className="card-symbol" aria-hidden="true">✧</div>
-            <h3>Community</h3>
-            <p>Find your people along the way.</p>
-            <span className="card-arrow" aria-hidden="true">↗</span>
-          </article>
+        <div className="journey-grid workout-day-grid">
+          {WORKOUT_DAYS.map((day) => (
+            <Link
+              key={day.id}
+              to="/workout/$day"
+              params={{ day: day.id }}
+              className={`journey-card workout-day-card ${day.tone}`}
+            >
+              <span className="card-index">{day.shortName}</span>
+              <div className="card-symbol" aria-hidden="true">✧</div>
+              <h3>{day.name}</h3>
+              <p>{day.focus}</p>
+              <span className="card-arrow" aria-hidden="true">↗</span>
+            </Link>
+          ))}
         </div>
       </section>
 
       <footer className="site-footer">
-        <a className="wordmark footer-wordmark" href="#home">WORKOUT-GUIDE</a>
-        <p>A little more you, every day.</p>
+        <Link className="wordmark footer-wordmark" to="/">WORKOUT-GUIDE</Link>
+        <p>Move in your own light.</p>
         <span>© 2026 WORKOUT-GUIDE</span>
       </footer>
     </main>
