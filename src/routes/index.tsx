@@ -33,22 +33,18 @@ function Index() {
           <a href="#training">Your week</a>
           <a href="#home">Start here</a>
         </nav>
-        <a className="header-link" href="#training">
-          View workouts <span aria-hidden="true">↗</span>
-        </a>
       </header>
 
       <section className="hero-panel" id="home" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow"><span /> A little more you, every day</p>
+          <p className="eyebrow">
+            <span /> A little more you, every day
+          </p>
           <h1 id="hero-title">
             Find your <em>strong.</em>
             <br />
             Feel the <em>magic.</em>
           </h1>
-          <p className="hero-description">
-            Six focused days. Your own pace. Make every session yours.
-          </p>
           <a className="primary-link" href="#training">
             Choose your day <span aria-hidden="true">→</span>
           </a>
@@ -61,7 +57,6 @@ function Index() {
           <span className="orb-spark orb-spark-two">✧</span>
           <span className="orb-spark orb-spark-three">·</span>
         </div>
-        <span className="hero-caption" aria-hidden="true">MOVE IN YOUR OWN LIGHT</span>
       </section>
 
       <section className="journey-section" id="training" aria-labelledby="journey-title">
@@ -82,18 +77,24 @@ function Index() {
               className={`journey-card workout-day-card ${day.tone}`}
             >
               <span className="card-index">{day.shortName}</span>
-              <div className="card-symbol" aria-hidden="true">✧</div>
+              <div className="card-symbol" aria-hidden="true">
+                ✧
+              </div>
               <h3>{day.name}</h3>
               <p>{day.focus}</p>
-              <span className="card-arrow" aria-hidden="true">↗</span>
+              <span className="card-arrow" aria-hidden="true">
+                ↗
+              </span>
             </Link>
           ))}
         </div>
       </section>
 
       <footer className="site-footer">
-        <Link className="wordmark footer-wordmark" to="/">WORKOUT-GUIDE</Link>
-        <p>Move in your own light.</p>
+        <Link className="wordmark footer-wordmark" to="/">
+          WORKOUT-GUIDE
+        </Link>
+        <p>DEVELOPED BY SAMAKSH</p>
         <span>© 2026 WORKOUT-GUIDE</span>
       </footer>
     </main>

@@ -1,10 +1,34 @@
 export const WORKOUT_DAYS = [
   { id: "mon", name: "Monday", shortName: "MON", focus: "Legs & Shoulders", tone: "" },
-  { id: "tue", name: "Tuesday", shortName: "TUE", focus: "Back & Triceps", tone: "journey-card-deep" },
-  { id: "wed", name: "Wednesday", shortName: "WED", focus: "Chest & Biceps", tone: "journey-card-mid" },
-  { id: "thu", name: "Thursday", shortName: "THU", focus: "Legs & Shoulders", tone: "journey-card-mid" },
+  {
+    id: "tue",
+    name: "Tuesday",
+    shortName: "TUE",
+    focus: "Back & Triceps",
+    tone: "journey-card-deep",
+  },
+  {
+    id: "wed",
+    name: "Wednesday",
+    shortName: "WED",
+    focus: "Chest & Biceps",
+    tone: "journey-card-mid",
+  },
+  {
+    id: "thu",
+    name: "Thursday",
+    shortName: "THU",
+    focus: "Legs & Shoulders",
+    tone: "journey-card-mid",
+  },
   { id: "fri", name: "Friday", shortName: "FRI", focus: "Back & Triceps", tone: "" },
-  { id: "sat", name: "Saturday", shortName: "SAT", focus: "Chest & Biceps", tone: "journey-card-deep" },
+  {
+    id: "sat",
+    name: "Saturday",
+    shortName: "SAT",
+    focus: "Chest & Biceps",
+    tone: "journey-card-deep",
+  },
 ] as const;
 
 export type WorkoutDayId = (typeof WORKOUT_DAYS)[number]["id"];
@@ -18,6 +42,12 @@ export interface WorkoutExercise {
   reps: number;
   notes: string;
   createdAt: number;
+}
+
+// getRandomValues also works on local-network HTTP pages where randomUUID may be unavailable.
+export function createExerciseId(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
 const DATABASE_NAME = "workout-guide";
@@ -51,8 +81,10 @@ function requestResult<T>(request: IDBRequest<T>): Promise<T> {
 function transactionResult(transaction: IDBTransaction): Promise<void> {
   return new Promise((resolve, reject) => {
     transaction.oncomplete = () => resolve();
-    transaction.onerror = () => reject(transaction.error ?? new Error("Workout storage transaction failed."));
-    transaction.onabort = () => reject(transaction.error ?? new Error("Workout storage transaction was canceled."));
+    transaction.onerror = () =>
+      reject(transaction.error ?? new Error("Workout storage transaction failed."));
+    transaction.onabort = () =>
+      reject(transaction.error ?? new Error("Workout storage transaction was canceled."));
   });
 }
 

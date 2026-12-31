@@ -203,12 +203,12 @@
 .hero-panel {
   position: relative;
   display: flex;
-  min-height: 488px;
+  min-height: 300px;
   align-items: center;
   overflow: hidden;
   border: 1px solid oklch(0.59 0.15 300 / 24%);
-  border-radius: 30px;
-  padding: 70px 8.5%;
+  border-radius: 24px;
+  padding: 28px 7%;
   color: oklch(0.98 0.012 302);
   background:
     radial-gradient(ellipse at 79% 45%, oklch(0.53 0.24 301 / 55%), transparent 37%),
@@ -237,21 +237,14 @@
   box-shadow: 0 0 14px var(--violet-glow);
 }
 .hero-panel h1 {
-  margin: 23px 0 18px;
+  margin: 16px 0 14px;
   color: oklch(0.98 0.01 302);
-  font-size: clamp(48px, 6vw, 76px);
+  font-size: clamp(36px, 4.5vw, 56px);
   font-weight: 500;
   letter-spacing: -0.075em;
   line-height: 0.99;
 }
 .hero-panel h1 em { color: oklch(0.82 0.14 302); font-style: normal; }
-.hero-description {
-  max-width: 370px;
-  margin: 0;
-  color: oklch(0.84 0.035 300);
-  font-size: 15px;
-  line-height: 1.8;
-}
 .primary-link {
   display: inline-flex;
   align-items: center;
@@ -273,8 +266,8 @@
 .hero-orb {
   position: absolute;
   top: 50%;
-  right: 7%;
-  width: min(38vw, 400px);
+  right: 8%;
+  width: min(29vw, 280px);
   aspect-ratio: 1;
   transform: translateY(-50%);
 }
@@ -301,14 +294,6 @@
 .orb-spark-one { top: 21%; right: 17%; font-size: 23px; }
 .orb-spark-two { bottom: 23%; left: 18%; font-size: 28px; }
 .orb-spark-three { top: 32%; left: 17%; font-size: 38px; }
-.hero-caption {
-  position: absolute;
-  right: 34px;
-  bottom: 28px;
-  color: oklch(0.8 0.07 300 / 70%);
-  font-size: 9px;
-  letter-spacing: 0.22em;
-}
 
 .journey-section { padding: 74px 0 78px; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 27px; }
@@ -373,33 +358,78 @@
   color: var(--muted-foreground);
   font-size: 11px;
 }
-.site-footer p { margin: 0; }
+.site-footer p { margin: 0; font-size: 14px; font-weight: 400; color: var(--violet-deep); }
 .footer-wordmark { font-size: 15px; }
 
 @media (max-width: 720px) {
   .fitness-site { width: min(100% - 32px, 520px); }
-  .site-header { height: 72px; }
+  .site-header, .workout-page .site-header { height: 64px; gap: 12px; }
+  .wordmark, .site-footer p {
+    font-size: 14px;
+    font-weight: 700;
+    color: #000;
+    letter-spacing: normal;
+  }
+  .site-footer p { font-weight: 400; }
   .site-nav { display: none; }
-  .header-link { margin-left: auto; }
-  .hero-panel { min-height: 590px; align-items: start; border-radius: 23px; padding: 54px 27px; }
+  .header-link { margin-left: auto; font-size: 12px; }
+  .hero-panel {
+    min-height: 250px;
+    border-radius: 20px;
+    padding: 22px 20px;
+    box-shadow: 0 12px 30px oklch(0.4 0.16 300 / 15%);
+  }
   .hero-copy { max-width: 100%; }
-  .hero-panel h1 { font-size: clamp(47px, 12vw, 66px); }
-  .hero-description { max-width: 310px; font-size: 14px; }
-  .hero-orb { top: auto; right: 4%; bottom: -96px; width: min(82vw, 330px); transform: none; opacity: 0.82; }
-  .hero-caption { right: 19px; bottom: 19px; font-size: 8px; }
-  .journey-section { padding: 54px 0; }
-  .section-heading { align-items: start; flex-direction: column; gap: 10px; }
+  .hero-panel .eyebrow { font-size: 9px; letter-spacing: 0.12em; gap: 7px; }
+  .hero-panel h1 {
+    margin: 14px 0 10px;
+    font-size: clamp(26px, 7.8vw, 40px);
+    letter-spacing: -0.055em;
+    line-height: 1.08;
+  }
+  .primary-link { min-height: 44px; margin-top: 14px; padding: 10px 16px; gap: 14px; }
+  .hero-orb {
+    top: auto;
+    right: 6px;
+    bottom: 4px;
+    width: min(25vw, 110px);
+    transform: none;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .orb-spark-one, .orb-spark-two, .orb-spark-three { display: none; }
+  .orb-core { box-shadow: 0 0 18px oklch(0.75 0.2 301 / 44%); }
+  .journey-section { padding: 32px 0 36px; }
+  .section-heading { align-items: start; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .section-heading h2, .exercise-section-heading h2 {
+    margin-top: 6px;
+    font-size: clamp(24px, 6.5vw, 32px);
+    line-height: 1.15;
+  }
+  .section-note { font-size: 13px; line-height: 1.5; }
   .journey-grid { grid-template-columns: 1fr; gap: 12px; }
-  .journey-card { min-height: 190px; }
-  .site-footer { flex-wrap: wrap; padding: 20px 0; }
-  .site-footer p { display: none; }
+  .workout-day-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .workout-day-card { min-height: 136px; padding: 14px; border-radius: 16px; }
+  .workout-day-card .card-index { top: 13px; left: 14px; }
+  .workout-day-card .card-symbol { display: none; }
+  .workout-day-card .card-arrow { top: 10px; right: 13px; bottom: auto; font-size: 17px; }
+  .workout-day-card h3 { margin: 38px 0 5px; font-size: 17px; }
+  .workout-day-card p { font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+  .site-footer { flex-wrap: wrap; justify-content: flex-start; gap: 8px 18px; padding: 18px 0; }
+  .site-footer > span { width: 100%; }
+}
+
+@media (max-width: 360px) {
+  .fitness-site { width: calc(100% - 24px); }
+  .hero-panel { padding: 18px 16px; }
+  .workout-day-card { padding: 12px; }
+  .workout-day-card h3 { font-size: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 }
 
-.workout-day-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .workout-day-card {
   display: block;
   min-width: 0;
@@ -409,7 +439,6 @@
   outline: 3px solid var(--ring);
   outline-offset: 3px;
 }
-.workout-day-card h3 { margin-top: 77px; }
 .workout-page .site-header { height: 82px; }
 .back-link {
   color: var(--violet-deep);
@@ -591,26 +620,28 @@
 .storage-message { margin: 0 0 16px; border: 1px solid oklch(0.7 0.13 26 / 30%); border-radius: 12px; padding: 12px 15px; color: oklch(0.4 0.14 20); background: oklch(0.97 0.04 25); font-size: 13px; }
 
 @media (max-width: 720px) {
-  .workout-day-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .workout-day-card { min-height: 184px; padding: 20px; }
-  .workout-day-card h3 { margin-top: 70px; font-size: 18px; }
-  .workout-day-card p { max-width: 130px; line-height: 1.5; }
-  .workout-page .site-header { height: 72px; }
-  .day-intro-panel { min-height: 210px; border-radius: 23px; padding: 36px 26px; }
-  .day-intro-panel h1 { font-size: clamp(40px, 11vw, 58px); }
-  .day-glow { right: 8%; font-size: 94px; opacity: 0.65; }
-  .exercise-section { padding: 45px 0 54px; }
-  .exercise-section-heading { align-items: flex-start; }
-  .exercise-section-heading .add-exercise-button { min-height: 42px; padding: 10px 14px; font-size: 12px; }
-  .exercise-card { grid-template-columns: 96px minmax(0, 1fr); gap: 13px; padding: 12px; }
-  .exercise-photo { width: 96px; height: 104px; }
+  .day-intro-panel { min-height: 170px; border-radius: 20px; padding: 22px 20px; }
+  .day-intro-panel h1 { margin-top: 10px; font-size: clamp(34px, 9vw, 48px); }
+  .day-glow { right: 6%; font-size: 68px; opacity: 0.5; pointer-events: none; }
+  .exercise-section { padding: 28px 0 36px; }
+  .exercise-section-heading { align-items: flex-start; flex-wrap: wrap; gap: 12px; }
+  .exercise-section-heading .add-exercise-button { min-height: 44px; padding: 10px 14px; }
+  .exercise-card { grid-template-columns: 80px minmax(0, 1fr); gap: 12px; padding: 12px; border-radius: 16px; }
+  .exercise-photo { width: 80px; height: 88px; border-radius: 10px; }
   .exercise-title-row { display: block; }
   .exercise-details h3 { font-size: 18px; }
-  .exercise-volume { margin-top: 8px; font-size: 11px; }
+  .exercise-volume { margin-top: 6px; font-size: 12px; }
   .exercise-volume strong { font-size: 14px; }
-  .exercise-notes { margin-top: 9px; font-size: 12px; }
-  .exercise-actions { margin-top: 12px; }
-  .exercise-editor { padding: 18px; }
+  .exercise-notes { margin-top: 8px; font-size: 13px; }
+  .exercise-actions { flex-wrap: wrap; gap: 14px; margin-top: 6px; }
+  .exercise-actions button { min-height: 44px; }
+  .exercise-editor { padding: 16px; border-radius: 16px; }
+  .form-field input:not([type="file"]), .form-field textarea { font-size: 16px; }
+}
+
+@media (max-width: 400px) {
+  .exercise-card { grid-template-columns: minmax(0, 1fr); }
+  .exercise-photo { width: 100%; height: 130px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
